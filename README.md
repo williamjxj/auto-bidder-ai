@@ -13,6 +13,10 @@ Bid monitoring, Fit scoring, Proposal generation, Submission automation, Spend a
 - Proposal drafting: LLM-generated content
 - ISC-aligned: Gov procurement potential
 
+## 🎬 Auto-Bidder Explainer
+
+[![Watch the 90-second Auto-Bidder explainer](./assets/images/auto-bidder-explainer-poster.jpg)](https://pub-8cdcaca0d65340d2a1b31590b3571f34.r2.dev/auto-bidder/auto-bidder-explainer.mp4)
+
 ## 📸 Screenshots & Preview
 
 <div align="center">
@@ -103,9 +107,9 @@ cd frontend && npm install && cp .env.example .env.local
 npm run dev  # http://localhost:5556
 
 # Backend
-cd backend && pip install -r requirements.txt && cp .env.example .env
+cd backend && python3 -m venv venv && venv/bin/pip install -r requirements.txt && cp .env.example .env
 # Edit .env: Add JWT_SECRET, OPENAI_API_KEY/DEEPSEEK_API_KEY, RESEND_API_KEY
-uvicorn app.main:app --reload --port 5555
+venv/bin/uvicorn app.main:app --reload --port 5555
 ```
 
 **Required ENV vars:** `JWT_SECRET` • `OPENAI_API_KEY` or `DEEPSEEK_API_KEY` • `RESEND_API_KEY` • `DATABASE_URL`

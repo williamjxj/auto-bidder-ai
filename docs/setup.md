@@ -58,6 +58,9 @@ make install          # Install all dependencies (one-time)
 make dev              # Start both servers concurrently
 ```
 
+`make install` creates `backend/venv/` if needed, installs the Python requirements
+there (using `uv` when available), and runs `npm install` for the frontend.
+
 Or individually:
 ```bash
 make backend-dev      # Backend on :5555
@@ -79,7 +82,7 @@ make frontend-dev     # Frontend on :5556
 | "Network Error" / "Failed to fetch" | Check `NEXT_PUBLIC_BACKEND_API_URL` in `frontend/.env.local` |
 | "Unauthorized" after login | Clear localStorage and login again |
 | Port conflicts | `lsof -ti:5556 \| xargs kill -9` (or 5555) |
-| Backend import errors | Activate venv, run `pip install -r requirements.txt` |
+| Backend import errors | Run `make install` from the repository root, or install `backend/requirements.txt` into `backend/venv/` |
 
 ---
 

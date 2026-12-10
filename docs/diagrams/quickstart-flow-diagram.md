@@ -17,11 +17,10 @@ graph TD
         CopyEnv1 --> ConfigEnv1[Configure JWT_SECRET]
         ConfigEnv1 --> DockerUp[Run: docker-compose up -d]
         DockerUp --> WaitDB[Wait for PostgreSQL]
-        WaitDB --> RunMigrations1[Run: docker-compose exec backend python -m scripts.run_migrations]
-        RunMigrations1 --> StartBackend1[Backend running on :5555]
-        StartBackend1 --> InstallFrontend1[Run: cd frontend && npm install]
-        InstallFrontend1 --> StartFrontend1[Run: npm run dev]
-        StartFrontend1 --> Success1[✅ App running on :5556]
+        WaitDB --> Install1[Run: make install]
+        Install1 --> Migrate1[Run: make db-migrate]
+        Migrate1 --> Start1[Run: make dev]
+        Start1 --> Success1[✅ Backend :5555 and frontend :5556]
     end
     
     subgraph "Manual Setup"
@@ -30,7 +29,7 @@ graph TD
         CreateDB --> CopyEnv2[Copy .env.example to .env]
         CopyEnv2 --> ConfigEnv2[Configure DATABASE_URL & JWT_SECRET]
         ConfigEnv2 --> CreateVenv[Create Python venv]
-        CreateVenv --> InstallBackend[pip install -r requirements.txt]
+        CreateVenv --> InstallBackend[venv/bin/pip install -r requirements.txt]
         InstallBackend --> RunMigrations2[Run migrations]
         RunMigrations2 --> StartBackend2[uvicorn app.main:app --reload]
         StartBackend2 --> InstallFrontend2[cd frontend && npm install]

@@ -76,3 +76,9 @@ npm-debug.log*
 # William
 data/
 specs/
+
+# Machine-local generated video archive
+/videos
+
+/video-production-archive
+.wrangler/

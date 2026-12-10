@@ -67,9 +67,18 @@ frontend-typecheck: ## TypeScript type checking
 # Combined / All-at-once
 # =============================================================================
 
-install: ## Install all dependencies (backend + frontend)
+backend-venv: ## Create Python virtual environment at backend/venv
+	@if [ ! -x $(VENV)/bin/python ]; then \
+		if command -v uv &> /dev/null; then \
+			uv venv $(VENV); \
+		else \
+			python3 -m venv $(VENV); \
+		fi; \
+	fi
+
+install: backend-venv ## Install all dependencies (backend + frontend)
 	@if command -v uv &> /dev/null; then \
-		uv pip install -r $(BACKEND)/requirements.txt; \
+		uv pip install --python $(VENV)/bin/python -r $(BACKEND)/requirements.txt; \
 	else \
 		$(VENV)/bin/pip install -r $(BACKEND)/requirements.txt; \
 	fi

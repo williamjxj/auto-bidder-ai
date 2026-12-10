@@ -22,8 +22,6 @@ make help              # Show available commands
 |---------|-------------|-------|
 | `make infra-up` | Start PostgreSQL + ChromaDB containers | Detached mode (`-d`) |
 | `make infra-down` | Stop all Docker containers | |
-| `make infra-logs` | Tail logs from all containers | Press `Ctrl+C` to exit |
-| `make infra-ps` | Show running container status | |
 
 ---
 
@@ -34,16 +32,11 @@ make help              # Show available commands
 | Command | Description | Notes |
 |---------|-------------|-------|
 | `make backend-dev` | Start backend with hot-reload (port **5555**) | Uses `$(VENV)/bin/uvicorn` |
-| `make backend-dev-venvless` | Start backend assuming venv is already activated | Skips venv path prefix |
-
 ### Testing
 
 | Command | Description | Notes |
 |---------|-------------|-------|
-| `make backend-test` | Run **all** backend tests | Equivalent to `pytest` |
-| `make backend-test-unit` | Run only unit tests | Marker: `-m unit` |
-| `make backend-test-integration` | Run only integration tests | Marker: `-m integration` |
-| `make backend-test-cov` | Run tests with coverage report | Outputs term-missing + HTML |
+| `make backend-test` | Run **all** backend tests | Uses `backend/venv/bin/pytest` |
 
 ### Code Quality
 
@@ -51,7 +44,6 @@ make help              # Show available commands
 |---------|-------------|-------|
 | `make backend-lint` | Lint with ruff | Checks all `.py` files |
 | `make backend-format` | Format with black | Modifies files in-place |
-| `make backend-format-check` | Check formatting (no changes) | CI-friendly |
 | `make backend-typecheck` | Type-check with mypy | Scans `app/` |
 
 ### Database Migrations
@@ -64,10 +56,7 @@ make help              # Show available commands
 
 | Command | Description | Notes |
 |---------|-------------|-------|
-| `make backend-venv` | Create Python virtual environment | At `backend/venv/` |
-| `make backend-install` | Install Python dependencies | Uses `uv` if available, else `pip` |
-| `make backend-shell` | Quick config sanity check | Loads settings from `.env` |
-| `make backend-clean` | Remove `__pycache__`, `.pytest_cache`, builds | |
+| `make backend-venv` | Create Python virtual environment | At `backend/venv/`; uses `uv venv` when available, else `python3 -m venv` |
 
 ---
 
@@ -75,13 +64,9 @@ make help              # Show available commands
 
 | Command | Description | Notes |
 |---------|-------------|-------|
-| `make frontend-install` | Install npm dependencies | Runs `npm install` |
 | `make frontend-dev` | Start dev server (port **5556**) | |
-| `make frontend-build` | Production build | |
-| `make frontend-start` | Serve production build | |
 | `make frontend-lint` | ESLint check | |
 | `make frontend-typecheck` | TypeScript type checking | |
-| `make frontend-clean` | Remove `.next` and `node_modules` | |
 
 ---
 
@@ -89,7 +74,7 @@ make help              # Show available commands
 
 | Command | Description | Notes |
 |---------|-------------|-------|
-| `make install` | Install **all** dependencies (backend + frontend) | |
+| `make install` | Create `backend/venv/`, install backend requirements, then install frontend packages | Uses `uv pip --python backend/venv/bin/python` when `uv` is available, else the venv's `pip` |
 | `make dev` | Start **both** dev servers concurrently | Backend :5555 + Frontend :5556 |
 | `make lint` | Lint both projects | |
 | `make format` | Format backend code | |
@@ -104,21 +89,7 @@ make help              # Show available commands
 | Command | Description | Notes |
 |---------|-------------|-------|
 | `make db-migrate` | Apply migrations | Alias for `backend-migrate` |
-| `make db-reset` | **Destroy + recreate** DB volumes | ⚠️ Wipes all data |
 | `make db-psql` | Open `psql` shell in running container | Connects to `auto_bidder_dev` |
-| `make db-migration-create name=xxx` | Create a new timestamped SQL migration file | Creates `database/migrations/<ts>_xxx.sql` |
-
----
-
-## Utility Scripts
-
-| Command | Description | Notes |
-|---------|-------------|-------|
-| `make scripts-backend-start` | Start backend via `scripts/backend-start.sh` | Convenience wrapper |
-| `make scripts-railway-setup` | Run Railway deployment setup script | |
-| `make etl-hf` | Run HuggingFace dataset ETL | |
-| `make etl-freelancer` | Run Freelancer scraper ETL | |
-| `make email-test` | Test Resend email configuration | |
 
 ---
 
@@ -127,7 +98,6 @@ make help              # Show available commands
 | Command | Description | Notes |
 |---------|-------------|-------|
 | `make health` | Check backend health endpoint | `GET /health` |
-| `make health-swagger` | Open Swagger UI in browser | `http://localhost:5555/docs` |
 
 ---
 

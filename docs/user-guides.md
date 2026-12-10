@@ -13,6 +13,8 @@ make install       # Install dependencies (one-time)
 make dev           # Start both backend (:5555) and frontend (:5556)
 ```
 
+The install step creates `backend/venv/` for Python packages and installs frontend packages with npm.
+
 **Or start individually:**
 1. **Infrastructure:** `make infra-up`
 2. **Backend:** `make backend-dev`
