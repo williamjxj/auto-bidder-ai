@@ -2,11 +2,15 @@
 
 Agentic Proposal Engine documentation.
 
-**Last Updated**: June 2026
+**Last Updated**: December 2026
 
 ---
 
 ## Structure
+
+### Project Overview & Media
+- [README (English)](../README.md) — Product overview, screenshots, and all explainer video cuts
+- [README (中文)](../README.zh.md) — 中文产品概览、界面截图与中文解说视频
 
 ### Architecture & Setup
 - [diagrams/architecture-diagram.md](diagrams/architecture-diagram.md) — System overview
@@ -28,6 +32,7 @@ Agentic Proposal Engine documentation.
 
 ### Operations & Reference
 - [makefile-commands.md](makefile-commands.md) — Full Makefile command reference
+- [resources.md](resources.md) — Runtime requirements, dependencies, and environment setup
 - [user-guides.md](user-guides.md) — End-user guide
 - [diagrams/](diagrams/) — Workflow, auth, and architecture diagrams
 - [autonomous-automation-strategy.md](autonomous-automation-strategy.md) — Autonomous bidding roadmap
@@ -52,5 +57,3 @@ Agentic Proposal Engine documentation.
 **New developers:** [setup.md](setup.md) → [architecture-diagram.md](diagrams/architecture-diagram.md) → [database-schema-reference.md](database-schema-reference.md)
 
 **Deployment:** [setup.md](setup.md#railway-deployment)
-
-**Business:** [business-plan/README.md](business-plan/README.md)

@@ -1,4 +1,6 @@
-# Auto-Bidder Platform (Autonomous AI bidding & procurement system) 🤖 
+# Auto-Bidder Platform (Autonomous AI bidding & procurement system) 🤖
+
+**English** | [中文](./README.zh.md)
 
 An AI-powered auto-bidding platform that reduces proposal writing time from 30 minutes to 2 minutes using RAG-based knowledge retrieval and AI proposal generation.
 
@@ -15,7 +17,11 @@ Bid monitoring, Fit scoring, Proposal generation, Submission automation, Spend a
 
 ## 🎬 Auto-Bidder Explainer
 
-[![Watch the 90-second Auto-Bidder explainer](./assets/images/auto-bidder-explainer-poster.jpg)](https://pub-8cdcaca0d65340d2a1b31590b3571f34.r2.dev/auto-bidder/auto-bidder-explainer.mp4)
+[![Watch the Auto-Bidder explainer](./assets/images/autobidder-v2-poster.jpg)](https://pub-8cdcaca0d65340d2a1b31590b3571f34.r2.dev/auto-bidder/autobidder-v2.mp4)
+
+*74-second cut (1080p). Prefer another version?*
+
+▶️ [Original 90-second version](https://pub-8cdcaca0d65340d2a1b31590b3571f34.r2.dev/auto-bidder/auto-bidder-explainer.mp4) • 🈶 [中文版 / Chinese version](https://pub-8cdcaca0d65340d2a1b31590b3571f34.r2.dev/auto-bidder/autobidder-zh-master.mp4)
 
 ## 📸 Screenshots & Preview
 

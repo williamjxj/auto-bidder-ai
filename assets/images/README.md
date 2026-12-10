@@ -12,6 +12,8 @@ This directory contains visual assets (screenshots, images, icons) for the Auto 
 - `keywords.png` - Keywords management for project filtering
 - `analytics.png` - Analytics and metrics dashboard
 - `settings.png` - Application settings and configuration
+- `autobidder-v2-poster.jpg` - Poster for the 74-second English explainer video
+- `autobidder-zh-poster.jpg` - Poster for the 72-second Chinese explainer video
 
 ## 📸 Adding New Screenshots
 
